@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Christian Vladimir D. Aloba · Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #faf7f2;
+            color: #2e2b28;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #e6d7c2 0%, #dac9b0 100%);
+            padding: 3rem 2rem;
+            border-bottom: 1px solid #cfba9f;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffffd9;
+            box-shadow: 0 12px 24px -8px rgba(70, 50, 30, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #2c1f14;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #4d3e2e;
+            background: rgba(255, 247, 238, 0.6);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        nav {
+            background-color: #fffcf7;
+            box-shadow: 0 4px 14px 0 rgba(0,0,0,0.02), 0 2px 4px 0 rgba(0,0,0,0.03);
+            padding: 1rem 2rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #ebddce;
+        }
+
+        nav a {
+            color: #4e3e30;
+            text-decoration: none;
+            margin: 0 1.4rem;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        nav a:hover {
+            border-bottom-color: #b1937a;
+            color: #2b1e14;
+        }
+
+        section {
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #362b22;
+            border-left: 6px solid #cbb295;
+            padding-left: 1.2rem;
+            margin-bottom: 2rem;
+            letter-spacing: -0.3px;
+        }
+
+        .card {
+            background: #fffffffa;
+            padding: 1.6rem 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 28px -6px rgba(40, 30, 20, 0.08), 0 0 0 1px rgba(200, 175, 150, 0.2);
+            transition: box-shadow 0.25s, transform 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 18px 32px -10px rgba(90, 70, 50, 0.12), 0 0 0 1px #ddcbb8;
+            transform: translateY(-2px);
+        }
+
+        .card strong {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #4a3629;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #3f352e;
+            margin-top: 0.5rem;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            padding: 0.85rem 2rem;
+            border-radius: 60px;
+            font-weight: 550;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            color: white;
+            border: none;
+            min-width: 140px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+        }
+
+        .btn i {
+            font-size: 1.1rem;
+        }
+
+        .email    { background: #9f8265; }
+        .phone    { background: #7f6b58; }
+        .github   { background: #3b3b3b; }
+        .facebook { background: #4267B2; }
+        .instagram{ background: #bf8f6b; }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 28px -8px rgba(70, 50, 35, 0.25);
+            filter: brightness(1.04);
+        }
+
+        footer {
+            background-color: #e6d7c4;
+            color: #4d3929;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.95rem;
+            border-top: 1px solid #cfbbaa;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero-content {
+                justify-content: center;
+                text-align: center;
+                gap: 1rem;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9rem;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .contact-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        html {
+            scroll-padding-top: 70px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-content">
+        <img src="profile.jpg" alt="Christian Vladimir D. Aloba" class="profile-pic" onerror="this.src='https://via.placeholder.com/150x150?text=CV'">
+        <div class="hero-text">
+            <h1>Christian Vladimir D. Aloba</h1>
+            <p>16 years · student · born December 8, 2009</p>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#works">Past works</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About me</h2>
+    <div class="card">
+        <p>I am a growth-focused individual committed to developing strong academic foundations, disciplined work ethics, and practical skills. My goal is to consistently elevate my performance and build a competitive edge for future professional advancement.</p>
+    </div>
+</section>
+
+<section id="education">
+    <h2>Educational background</h2>
+
+    <div class="card">
+        <strong>Princeton Science School (PSS)</strong><br>
+        Grade 7 · 2023 – 2024
+    </div>
+
+    <div class="card">
+        <strong>St. Bridget College (SBC)</strong><br>
+        Grade 8 – Grade 10 · 2024 – 2026
+    </div>
+</section>
+
+<section id="works">
+    <h2>Past works</h2>
+
+    <div class="card">
+        <strong>Personal web projects</strong><br>
+        Developed structured HTML and CSS websites for skill development.
+    </div>
+
+    <div class="card">
+        <strong>Independent research & writing support</strong><br>
+        Offered research structuring, content development, and document refinement services for academic projects, demonstrating strong analytical and written communication skills.
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Connect with me</h2>
+    <div class="card" style="background: transparent; box-shadow: none; padding: 0;">
+        <div class="contact-grid">
+            <a href="mailto:cvalobabusiness@email.com" class="btn email">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+            <a href="tel:+639204096684" class="btn phone">
+                <i class="fas fa-phone-alt"></i> Phone
+            </a>
+            <a href="https://github.com/bladimeeer" target="_blank" class="btn github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://facebook.com/christian.vladimir.aloba" target="_blank" class="btn facebook">
+                <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+            <a href="https://instagram.com/vld.io" target="_blank" class="btn instagram">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Christian Vladimir D. Aloba — built with purpose
+</footer>
+
+<script>
+    (function() {
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const navHeight = document.querySelector('nav').offsetHeight;
+                        const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+                        window.scrollTo({
+                            top: elementPosition - navHeight - 10,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('nav a');
+
+        function updateActiveNav() {
+            let current = '';
+            const scrollPos = window.scrollY + 100;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(link => {
+                link.style.borderBottomColor = 'transparent';
+                link.style.color = '#4e3e30';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.borderBottomColor = '#b1937a';
+                    link.style.color = '#2b1e14';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav();
+    })();
+</script>
+
+</body>
+</html>
